@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --plate-rim: rgba(21, 17, 16, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  @apply bg-cream-100 text-char-900 dark:bg-char-950 dark:text-cream-100 transition-colors duration-300;
+}
+
+::selection {
+  @apply bg-saffron-500 text-char-950;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-char-600/40 dark:bg-cream-200/20 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-saffron-500/60;
+}
+
+.font-display {
+  font-family: 'Fraunces', serif;
+}
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.glass {
+  background: rgba(255, 253, 249, 0.6);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.dark .glass {
+  background: rgba(30, 24, 21, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.plate-mask {
+  border-radius: 50%;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid theme('colors.saffron.500');
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  @apply bg-char-700/10 dark:bg-cream-200/10;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(232, 163, 61, 0.15), transparent);
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ticket-edge {
+  clip-path: polygon(
+    0% 4px, 4px 0%, 96% 0%, 100% 4px, 100% calc(100% - 4px), 96% 100%, 4% 100%, 0% calc(100% - 4px)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
